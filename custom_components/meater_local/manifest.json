@@ -1,0 +1,17 @@
+{
+  "domain": "meater_local",
+  "name": "MEATER Local",
+  "bluetooth": [
+    { "manufacturer_id": 891, "connectable": true }
+  ],
+  "codeowners": ["@TimP4w"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/TimP4w/meater-local",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/TimP4w/meater-local/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

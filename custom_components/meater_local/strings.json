@@ -1,0 +1,75 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "MEATER Local",
+        "description": "Found {name}. Home Assistant will listen for MEATER Link on your local network (UDP 7878) and connect to MEATER probes over Bluetooth when the phone app isn't using them. No cloud account is needed."
+      }
+    },
+    "abort": {
+      "already_configured": "MEATER Local is already set up. New probes are added automatically.",
+      "not_supported": "This Bluetooth device isn't a supported MEATER."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "docked": { "name": "Docked" }
+    },
+    "sensor": {
+      "internal_temperature": { "name": "Internal temperature" },
+      "ambient_temperature": { "name": "Ambient temperature" },
+      "peak_temperature": { "name": "Peak temperature" },
+      "target_temperature": { "name": "Target temperature" },
+      "sensor_1": { "name": "Sensor 1 (tip)" },
+      "sensor_2": { "name": "Sensor 2" },
+      "sensor_3": { "name": "Sensor 3" },
+      "sensor_4": { "name": "Sensor 4" },
+      "sensor_5": { "name": "Sensor 5" },
+      "remaining_time": { "name": "Time remaining" },
+      "total_remaining_time": { "name": "Time remaining incl. resting" },
+      "elapsed_time": { "name": "Cook time elapsed" },
+      "cook_name": { "name": "Cook" },
+      "booster_battery": { "name": "Booster battery" },
+      "cook_state": {
+        "name": "Cook state",
+        "state": {
+          "not_started": "Not started",
+          "configured": "Configured",
+          "started": "Cooking",
+          "ready_for_resting": "Ready for resting",
+          "resting": "Resting",
+          "slightly_underdone": "Slightly underdone",
+          "finished": "Finished",
+          "slightly_overdone": "Slightly overdone",
+          "overcooked": "Overcooked"
+        }
+      },
+      "booster_probe_state": {
+        "name": "Booster probe state",
+        "state": {
+          "connected": "Connected",
+          "disconnected": "Disconnected",
+          "not_paired": "Not paired",
+          "fetching_cook_setup": "Fetching cook setup",
+          "clearing_history": "Clearing history",
+          "battery_shutdown": "Battery shut down",
+          "in_charger": "In charger",
+          "upside_down": "Upside down",
+          "sleeping_no_probe": "Sleeping (no probe)",
+          "sleeping_no_cook": "Sleeping (no cook)"
+        }
+      },
+      "connection": {
+        "name": "Connection",
+        "state": {
+          "meater_link": "MEATER Link (Wi-Fi)",
+          "bluetooth": "Bluetooth"
+        }
+      }
+    },
+    "switch": {
+      "bluetooth": { "name": "Bluetooth connection" }
+    }
+  }
+}
