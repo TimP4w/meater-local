@@ -52,6 +52,21 @@ pytest
 
 With direnv and nix-direnv, `direnv allow` does the same from `shell.nix`.
 
+### With Nix flakes
+
+The flake uses Home Assistant and its test harness from nixpkgs (no pip, no
+venv), so versions follow nixpkgs rather than `requirements_test.txt`.
+
+```sh
+nix develop -c pytest    # full test suite (pytest-homeassistant-custom-component)
+nix flake check          # sandboxed, offline: pytest suite, ruff (pyflakes),
+                         # manifest.json / hacs.json checks, release zip
+nix build                # ./result/meater_local.zip, the integration's files at the
+                         # zip root (HACS `zip_release` layout)
+nix build .#component    # custom_components/meater_local for NixOS
+                         # services.home-assistant.customComponents
+```
+
 ## Legal
 
 GPL-3.0, see [LICENSE](LICENSE).

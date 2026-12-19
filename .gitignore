@@ -6,3 +6,7 @@ venv/
 .direnv/
 
 /re/
+
+# nix build output
+result
+result-*
